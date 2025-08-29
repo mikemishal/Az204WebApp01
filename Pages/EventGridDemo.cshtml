@@ -1,0 +1,36 @@
+@page
+@model EventGridDemoModel
+@{
+    ViewData["Title"] = "Event Grid Demo";
+}
+
+<h2>Event Grid Demo</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label for="Id">Event Id:</label>
+        <input type="text" id="Id" name="Id" class="form-control" value="@Model.Id" />
+    </div>
+    <div class="mb-3">
+        <label for="EventType">Event Type:</label>
+        <input type="text" id="EventType" name="EventType" class="form-control" value="@Model.EventType" />
+    </div>
+    <div class="mb-3">
+        <label for="Subject">Subject:</label>
+        <input type="text" id="Subject" name="Subject" class="form-control" value="@Model.Subject" />
+    </div>
+    <div class="mb-3">
+        <label for="Make">Make:</label>
+        <input type="text" id="Make" name="Make" class="form-control" value="@Model.Make" />
+    </div>
+    <div class="mb-3">
+        <label for="Model">Model:</label>
+        <input type="text" id="Model" name="Model" class="form-control" value="@Model.Model" />
+    </div>
+    <button type="submit" class="btn btn-primary">Send Vehicle Event</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ResultMessage))
+{
+    <div class="alert alert-info">@Model.ResultMessage</div>
+}

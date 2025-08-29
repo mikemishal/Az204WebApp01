@@ -1,0 +1,61 @@
+@page
+@model StorageModel
+@{
+    ViewData["Title"] = "Storage Contents";
+}
+
+<h2>Storage Container: harrypotter</h2>
+
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+else if (Model.BlobNames != null && Model.BlobNames.Count > 0)
+{
+    <form method="post" asp-page-handler="AddMetadata">
+        <div class="mb-3">
+            <label for="BlobName">Select Blob:</label>
+            <select id="BlobName" name="BlobName" class="form-select">
+                @foreach (var name in Model.BlobNames)
+                {
+                    <option value="@name">@name</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="MetaKey">Metadata Key:</label>
+            <input type="text" id="MetaKey" name="MetaKey" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label for="MetaValue">Metadata Value:</label>
+            <input type="text" id="MetaValue" name="MetaValue" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Add Metadata</button>
+    </form>
+    <br />
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Blob Name</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var name in Model.BlobNames)
+        {
+            <tr>
+                <td>
+                    <a asp-page-handler="Download" asp-route-name="@name">@name</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No blobs found in the container.</p>
+}
+@if (!string.IsNullOrEmpty(Model.MetadataResult))
+{
+    <div class="alert alert-info">@Model.MetadataResult</div>
+}

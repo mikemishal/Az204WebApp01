@@ -1,0 +1,26 @@
+@page
+@model FunDemoModel
+@{
+    ViewData["Title"] = "Function Demo";
+}
+
+<div class="text-center">
+    <h1 class="display-4">@Model.WelcomeMessage</h1>
+    <p>Enter text to send to the Azure Function:</p>
+</div>
+
+<form method="post">
+    <div>
+        <label for="UserInput">Send to Azure Function:</label>
+        <textarea id="UserInput" name="UserInput" rows="6" cols="60">@Model.UserInput</textarea>
+        <button type="submit">Send</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.FunctionResponse))
+{
+    <div>
+        <strong>Azure Function Response:</strong>
+        <pre>@Model.FunctionResponse</pre>
+    </div>
+}

@@ -1,0 +1,64 @@
+@page
+@model CosmosDemoModel
+@{
+    ViewData["Title"] = "Cosmos DB Demo";
+}
+
+<h2>Cosmos DB Demo</h2>
+
+<form method="post" asp-page-handler="Create">
+    <div class="mb-3">
+        <label for="ItemId">Item Id:</label>
+        <input type="text" id="ItemId" name="ItemId" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label for="ItemData">Item Data (JSON):</label>
+        <textarea id="ItemData" name="ItemData" class="form-control" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Item</button>
+</form>
+
+<form method="post" asp-page-handler="Query">
+    <div class="mb-3">
+        <label for="QueryText">Query (SQL):</label>
+        <input type="text" id="QueryText" name="QueryText" class="form-control" value="SELECT * FROM c" required />
+    </div>
+    <button type="submit" class="btn btn-secondary">Query Items</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ResultMessage))
+{
+    <div class="alert alert-info">@Model.ResultMessage</div>
+}
+
+@if (Model.QueryResults != null && Model.QueryResults.Count > 0)
+{
+    <h4>Query Results (RU: @Model.QueryRUs)</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Archived</th>
+                <th>Quantity</th>
+                <th>CategoryId</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.QueryResults)
+        {
+            <tr>
+                <td>@item.id</td>
+                <td>@item.name</td>
+                <td>@item.price</td>
+                <td>@item.archived</td>
+                <td>@item.quantity</td>
+                <td>@item.categoryId</td>
+                <td>@item.type</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

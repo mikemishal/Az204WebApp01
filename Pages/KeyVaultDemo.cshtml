@@ -1,0 +1,22 @@
+@page
+@model KeyVaultDemoModel
+@{
+    ViewData["Title"] = "Key Vault Demo";
+}
+
+<h2>Key Vault Demo</h2>
+
+<form method="post">
+    <button type="submit" class="btn btn-primary">Get Translator Secret</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SecretValue))
+{
+    <div class="alert alert-info">
+        <strong>Translator Secret:</strong> @Model.SecretValue
+    </div>
+}
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
