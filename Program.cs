@@ -1,10 +1,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Hardcode Application Insights instrumentation key
-builder.Services.AddApplicationInsightsTelemetry(options =>
-{
-    options.ConnectionString = "InstrumentationKey=16736589-54d3-44de-b0c0-9714b8cfcd4e";
-});
+// Remove hardcoded Application Insights instrumentation key for public code
+builder.Services.AddApplicationInsightsTelemetry();
 
 // Add services to the container.
 builder.Services.AddRazorPages();
